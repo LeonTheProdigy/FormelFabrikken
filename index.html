@@ -1,0 +1,365 @@
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMELFABRIKKEN | Leon Hårvik</title>
+<style>
+body { margin:0; font-family:Arial, Helvetica, sans-serif; background:#0b0f1a; color:#eaeaf0; }
+h1,h2,h3{text-align:center;}
+h1{font-size:3rem;color:#0ff;margin-top:50px;}
+h2{color:#0ff;margin-top:20px;}
+h3{color:#ff4d4d;}
+.card{background:#161a2e;padding:30px;border-radius:12px;width:90%;max-width:1200px;box-shadow:0 0 40px rgba(0,0,0,0.8);border:2px solid #0ff;margin:20px auto;display:none;}
+button{width:100%;padding:12px;margin-top:10px;background:#ff4d4d;color:white;border:none;border-radius:6px;font-size:1rem;cursor:pointer;}
+button:hover{background:#e63e3e;}
+input, textarea, select{width:100%;padding:12px;margin:10px 0;border-radius:6px;border:none;font-size:1rem;}
+.status{margin-top:15px;font-size:0.9rem;color:#aaa;text-align:center;white-space:pre-wrap;}
+table{width:100%;border-collapse:collapse;margin-top:20px;color:#0ff;}
+th,td{border:1px solid #0ff;padding:8px;text-align:left;}
+th{background:#0a1122;}
+tr:hover{background: rgba(0,255,255,0.1);}
+.yellow{color:yellow;}
+.red{color:red;}
+.blue{color:cyan;}
+#frontPage{display:block;min-height:100vh;background:linear-gradient(to right,#0b0f1a,#1a1f2e);display:flex;flex-direction:column;justify-content:center;align-items:center;}
+#frontPage button{width:250px;}
+footer{margin-top:50px;color:#aaa;text-align:center;font-size:0.9rem;}
+</style>
+</head>
+<body>
+
+<!-- FRAMSIDE -->
+<div id="frontPage">
+  <h1>FORMELFABRIKKEN</h1>
+  <h2>Laget av Leon Hårvik</h2>
+  <p style="text-align:center;color:#0ff;margin:20px;">Lær VG1 elektro enkelt med kalkulatorer, quiz og formler!</p>
+  <button onclick="showLogin()">Start</button>
+  <footer>
+    Kontakt: Tel: +47-46769166 | Email: Leonhaarvik@icloud.com
+  </footer>
+</div>
+
+<!-- LOGIN -->
+<div class="card" id="loginCard">
+  <h2>Logg inn</h2>
+  <input id="username" placeholder="Brukernavn">
+  <input id="password" type="password" placeholder="Passord">
+  <button onclick="registerUser()">Registrer bruker</button>
+  <button onclick="loginUser()">Logg inn</button>
+  <button onclick="resetUser()">Reset brukernavn/passord</button>
+  <div class="status" id="status">Brannmur aktiv 🛡️</div>
+</div>
+
+<!-- NAVIGASJON -->
+<div class="card" id="navCard">
+  <button onclick="showSection('calcCard')">Kalkulatorer</button>
+  <button onclick="showSection('formlerCard')">Formler</button>
+  <button onclick="showSection('quizCard')">Quiz</button>
+  <button onclick="showSection('notesCard')">Notatblokk</button>
+  <button onclick="showSection('bookCard')">Mini-lærebok</button>
+  <button onclick="showSection('conceptCard')">Elektro begreper</button>
+  <button onclick="logoutUser()">Logg ut</button> <!-- Logg ut -->
+</div>
+
+<!-- Kalkulatorer -->
+<div class="card" id="calcCard">
+  <h2>🔹 Kalkulatorer</h2>
+  <div class="calc-section">
+    <h3>Vanlig kalkulator</h3>
+    <input id="calcInput" placeholder="Skriv regnestykke, f.eks 2+2*3">
+    <button onclick="calculateNormal()">Beregn</button>
+    <div id="calcResult" class="status"></div>
+  </div>
+  <div class="calc-section">
+    <h3>Ohms lov Kalkulator</h3>
+    <input id="ohmU" placeholder="U (V)">
+    <input id="ohmI" placeholder="I (A)">
+    <input id="ohmR" placeholder="R (Ω)">
+    <button onclick="calculateOhm()">Beregn</button>
+    <div id="ohmResult" class="status"></div>
+  </div>
+  <div class="calc-section">
+    <h3>Effekt Kalkulator</h3>
+    <input id="effU" placeholder="U (V)">
+    <input id="effI" placeholder="I (A)">
+    <input id="effR" placeholder="R (Ω)">
+    <button onclick="calculatePower()">Beregn P</button>
+    <div id="powerResult" class="status"></div>
+  </div>
+  <div class="calc-section">
+    <h3>Serie- og Parallellmotstand</h3>
+    <input id="resistors" placeholder="Skriv R verdier separert med komma, f.eks 10,20,30">
+    <button onclick="calculateResistance()">Beregn Serie & Parallell</button>
+    <div id="resResult" class="status"></div>
+  </div>
+  <div class="calc-section">
+    <h3>Kondensator & Spole</h3>
+    <input id="cap" placeholder="C (F)">
+    <input id="volt" placeholder="U (V)">
+    <input id="ind" placeholder="L (H) for spole, valgfritt">
+    <input id="di" placeholder="di/dt (A/s) for spole, valgfritt">
+    <button onclick="calculateCapInd()">Beregn</button>
+    <div id="capResult" class="status"></div>
+  </div>
+  <div class="calc-section">
+    <h3>Binær Kalkulator</h3>
+    <input id="bits" placeholder="Antall bit">
+    <input id="bytes" placeholder="Antall byte">
+    <button onclick="calculateBinary()">Beregn</button>
+    <div id="binResult" class="status"></div>
+  </div>
+  <div class="calc-section">
+    <h3>Kabel Velger</h3>
+    <input id="kabelI" placeholder="Strøm (A)">
+    <input id="kabelL" placeholder="Lengde (m)">
+    <button onclick="calculateCable()">Beregn anbefalt tverrsnitt</button>
+    <div id="kabelResult" class="status"></div>
+  </div>
+  <div class="calc-section">
+    <h3>Tidsberegning for ladning/effekt</h3>
+    <input id="tU" placeholder="Spenning (V)">
+    <input id="tI" placeholder="Strøm (A)">
+    <input id="tP" placeholder="Effekt (W)">
+    <input id="tC" placeholder="Kapacitet (F) eller energi (J)">
+    <button onclick="calculateTime()">Beregn tid</button>
+    <div id="timeResult" class="status"></div>
+  </div>
+</div>
+
+<!-- Formler -->
+<div class="card" id="formlerCard">
+  <h2>🔹 Elektro Formler (VG1)</h2>
+  <table>
+    <tr><th>Formel</th><th>Beskrivelse</th></tr>
+    <tr><td class="blue">U = R × I</td><td>Spenning = Motstand × Strøm</td></tr>
+    <tr><td class="blue">I = U / R</td><td>Strøm = Spenning / Motstand</td></tr>
+    <tr><td class="blue">R = U / I</td><td>Motstand = Spenning / Strøm</td></tr>
+    <tr><td class="red">P_tilført = U × I</td><td>Tilført effekt</td></tr>
+    <tr><td class="red">P_avg = P_tilført × cos φ</td><td>Avgitt effekt (merkeskilt)</td></tr>
+    <tr><td class="red">P = I² × R</td><td>Effekt med strøm og motstand</td></tr>
+    <tr><td class="red">P = U² / R</td><td>Effekt med spenning og motstand</td></tr>
+    <tr><td class="blue">R_total = R1 + R2 + ...</td><td>Serie-motstander</td></tr>
+    <tr><td class="blue">1/R_total = 1/R1 + 1/R2 + ...</td><td>Parallell-motstander</td></tr>
+    <tr><td class="yellow">I = Q / t</td><td>Strøm = Ladning / Tid</td></tr>
+    <tr><td class="yellow">Q = I × t</td><td>Ladning = Strøm × Tid</td></tr>
+    <tr><td class="red">Q = C × U</td><td>Kondensator ladning</td></tr>
+    <tr><td class="red">C_parallell = C1 + C2 + ...</td><td>Parallellkobling</td></tr>
+    <tr><td class="red">1/C_serie = 1/C1 + 1/C2 + ...</td><td>Seriekobling</td></tr>
+    <tr><td class="red">E = ½ × C × U²</td><td>Energi i kondensator</td></tr>
+    <tr><td class="red">V_L = L × di/dt</td><td>Spole spenning</td></tr>
+    <tr><td class="red">E = ½ × L × I²</td><td>Energi i spole</td></tr>
+    <tr><td class="yellow">1 byte = 8 bit</td><td>Bit ↔ byte</td></tr>
+    <tr><td class="yellow">M = 2^n</td><td>Antall kombinasjoner</td></tr>
+    <tr><td class="yellow">n = log2(M)</td><td>Antall bit for M kombinasjoner</td></tr>
+    <tr><td class="yellow">1 kB = 1024 B, 1 MB = 1024 kB</td><td>Binære prefikser</td></tr>
+    <tr><td class="yellow">I_B = belastning / sikkerhetsfaktor</td><td>Bryterbelastning</td></tr>
+    <tr><td class="yellow">I_N = I_B × sikkerhetsfaktor</td><td>Nominell strøm sikring/bryter</td></tr>
+    <tr><td class="yellow">I_Z = lederens strømkapasitet</td><td>Lederens maks strøm</td></tr>
+    <tr><td class="blue">CC = Avstand mellom ledere</td><td>CC-avstand for kabler</td></tr>
+    <tr><td class="red">Q = P × t</td><td>Varmeutvikling i kabel</td></tr>
+    <tr><td class="blue">A = l × b</td><td>Areal i m²</td></tr>
+    <tr><td class="blue">A = π × r²</td><td>Sirkelareal</td></tr>
+    <tr><td class="blue">O = 2(l + b)</td><td>Omkrets rektangel</td></tr>
+    <tr><td class="blue">O = 2πr</td><td>Omkrets sirkel</td></tr>
+  </table>
+</div>
+
+<!-- Quiz -->
+<div class="card" id="quizCard">
+  <h2>🔹 Quiz (Elektro)</h2>
+  <button onclick="generateQuiz()">Lag oppgave</button>
+  <div id="quizQuestion" class="status"></div>
+  <input id="quizAnswer" placeholder="Svar her">
+  <button onclick="checkQuiz()">Sjekk svar</button>
+  <div id="quizResult" class="status"></div>
+  <pre id="quizLeaderboard" class="status"></pre>
+</div>
+
+<!-- Mini-lærebok -->
+<div class="card" id="bookCard">
+  <h2>📘 Mini-lærebok</h2>
+  <p>Her finner du korte forklaringer på elektro-prinsipper:</p>
+  <ul>
+    <li><strong>Ohms lov:</strong> Spenning = Strøm × Motstand</li>
+    <li><strong>Effekt:</strong> P = U × I</li>
+    <li><strong>Serie/Parallell:</strong> Motstander koblet i serie eller parallell endrer totalmotstand</li>
+    <li><strong>Kondensator:</strong> Lagrer elektrisk ladning</li>
+    <li><strong>Spole:</strong> Motstår endring i strøm</li>
+    <li><strong>Binære tall:</strong> Grunnlag for digital elektronikk</li>
+    <li><strong>CC:</strong> Avstand mellom ledere</li>
+    <li><strong>Varmeberegning:</strong> Q = P × t</li>
+  </ul>
+</div>
+
+<!-- Elektro begreper -->
+<div class="card" id="conceptCard">
+  <h2>🔹 Elektro begreper</h2>
+  <ul>
+    <li><strong>HMS:</strong> Helse, miljø og sikkerhet</li>
+    <li><strong>Jord:</strong> Elektrisk forbindelse til jord for sikkerhet</li>
+    <li><strong>Kortslutning:</strong> Uønsket forbindelse mellom faser</li>
+    <li><strong>Sikring:</strong> Beskytter ledninger mot overbelastning</li>
+    <li><strong>Motstand:</strong> Motvirker strøm</li>
+    <li><strong>Effekt:</strong> Energi per tid</li>
+    <li><strong>Kondensator:</strong> Lagrer elektrisk energi</li>
+    <li><strong>Spole:</strong> Lagrer magnetisk energi</li>
+  </ul>
+</div>
+
+<!-- Notatblokk -->
+<div class="card" id="notesCard">
+  <h2>📝 Notatblokk</h2>
+  <textarea id="notesArea" placeholder="Skriv dine egne formler eller notater her..." rows="10"></textarea>
+  <button onclick="saveNotes()">Lagre notater</button>
+  <div class="status" id="notesStatus"></div>
+</div>
+
+<script>
+let currentUser="";
+
+// Brukere
+function getUsers(){return JSON.parse(localStorage.getItem("users"))||{};}
+function saveUsers(users){localStorage.setItem("users",JSON.stringify(users));}
+function registerUser(){
+  const user=document.getElementById("username").value;
+  const pass=document.getElementById("password").value;
+  const status=document.getElementById("status");
+  const users=getUsers();
+  if(!user||!pass){status.innerText="⚠️ Fyll inn brukernavn og passord";return;}
+  if(users[user]){status.innerText="⚠️ Bruker finnes allerede";return;}
+  users[user]=pass; saveUsers(users); status.innerText="✅ Bruker registrert. Logg inn nå.";}
+function loginUser(){
+  const user=document.getElementById("username").value;
+  const pass=document.getElementById("password").value;
+  const status=document.getElementById("status");
+  const users=getUsers();
+  if(users[user]&&users[user]===pass){
+    currentUser=user;
+    document.getElementById("loginCard").style.display="none"; 
+    document.getElementById("navCard").style.display="block"; 
+    showSection('formlerCard');
+    let scores=JSON.parse(localStorage.getItem("scores"))||{};
+    if(!scores[currentUser]) scores[currentUser]=0;
+    localStorage.setItem("scores",JSON.stringify(scores));
+    updateLeaderboard();
+  } else {status.innerText="⛔ Feil brukernavn eller passord";}
+}
+function resetUser(){
+  if(confirm("Er du sikker på at du vil slette brukernavn og passord?")){
+    localStorage.removeItem("users");
+    localStorage.removeItem("scores");
+    document.getElementById("status").innerText="✅ Brukere og poeng tilbakestilt";
+  }
+}
+
+// Logg ut
+function logoutUser() {
+  currentUser = null;
+  document.getElementById("navCard").style.display = "none";
+  document.getElementById("loginCard").style.display = "block";
+  document.getElementById("status").innerText = "Du har logget ut ✅";
+}
+
+// Framside & navigasjon
+function showLogin(){document.getElementById("frontPage").style.display="none"; document.getElementById("loginCard").style.display="block";}
+function showSection(id){['calcCard','formlerCard','quizCard','notesCard','bookCard','conceptCard'].forEach(sec=>{document.getElementById(sec).style.display='none';}); document.getElementById(id).style.display='block';}
+
+// Kalkulatorer
+function calculateNormal(){try{document.getElementById("calcResult").innerText=eval(document.getElementById("calcInput").value);}catch(e){document.getElementById("calcResult").innerText="⛔ Feil i regnestykke";}}
+function calculateOhm(){
+  const U=parseFloat(document.getElementById("ohmU").value);
+  const I=parseFloat(document.getElementById("ohmI").value);
+  const R=parseFloat(document.getElementById("ohmR").value);
+  let res="";
+  if(!U&&!I){res="⛔ Fyll inn to verdier";}
+  else if(!U){res=`U = ${I*R} V`;}
+  else if(!I){res=`I = ${U/R} A`;}
+  else if(!R){res=`R = ${U/I} Ω`;}
+  else{res="⚠️ Fjern en verdi for å beregne";}
+  document.getElementById("ohmResult").innerText=res;
+}
+function calculatePower(){
+  const U=parseFloat(document.getElementById("effU").value);
+  const I=parseFloat(document.getElementById("effI").value);
+  const R=parseFloat(document.getElementById("effR").value);
+  let res="";
+  if(U&&I) res=`P = ${U*I} W`;
+  else if(I&&R) res=`P = ${I*I*R} W`;
+  else if(U&&R) res=`P = ${U*U/R} W`;
+  else res="⛔ Fyll inn minst to verdier";
+  document.getElementById("powerResult").innerText=res;
+}
+function calculateResistance(){
+  const vals=document.getElementById("resistors").value.split(',').map(Number);
+  const serie=vals.reduce((a,b)=>a+b,0);
+  const par=1/vals.reduce((a,b)=>a+1/b,0);
+  document.getElementById("resResult").innerText=`Serie: ${serie} Ω\nParallell: ${par.toFixed(2)} Ω`;
+}
+function calculateCapInd(){
+  const C=parseFloat(document.getElementById("cap").value);
+  const U=parseFloat(document.getElementById("volt").value);
+  const L=parseFloat(document.getElementById("ind").value);
+  const di=parseFloat(document.getElementById("di").value);
+  let res="";
+  if(C&&U) res+=`Kondensator energi: ${0.5*C*U*U} J\n`;
+  if(L&&di) res+=`Spole spenning: ${L*di} V\nSpole energi: ${0.5*L*(di*1)**2} J`;
+  document.getElementById("capResult").innerText=res;
+}
+function calculateBinary(){
+  const bits=parseFloat(document.getElementById("bits").value);
+  const bytes=parseFloat(document.getElementById("bytes").value);
+  let res="";
+  if(bits) res+=`${bits} bit = ${Math.pow(2,bits)} kombinasjoner\n`;
+  if(bytes) res+=`${bytes} byte = ${bytes*8} bit`;
+  document.getElementById("binResult").innerText=res;
+}
+function calculateCable(){
+  const I=parseFloat(document.getElementById("kabelI").value);
+  const L=parseFloat(document.getElementById("kabelL").value);
+  if(I&&L) document.getElementById("kabelResult").innerText=`Anbefalt kabel: ${Math.ceil(I*L/10)} mm² (enkelt estimat)`;
+}
+function calculateTime(){
+  const U=parseFloat(document.getElementById("tU").value);
+  const I=parseFloat(document.getElementById("tI").value);
+  const P=parseFloat(document.getElementById("tP").value);
+  const C=parseFloat(document.getElementById("tC").value);
+  let t=0,res="";
+  if(U&&I) t=C/(U*I);
+  else if(P&&C) t=C/P;
+  if(t>0) res=`Tid = ${t.toFixed(2)} s`;
+  document.getElementById("timeResult").innerText=res;
+}
+
+// Quiz med poeng og leaderboard
+let currentAnswer=0;
+function generateQuiz(){
+  const types=['ohm','effekt','binær'];
+  const choice=types[Math.floor(Math.random()*types.length)];
+  let question="",answer=0;
+  if(choice==='ohm'){const I=Math.floor(Math.random()*10+1); const R=Math.floor(Math.random()*10+1); question=`En motstand på ${R} Ω har strøm ${I} A. Hva er spenningen (U)?`; answer=I*R;}
+  else if(choice==='effekt'){const U=Math.floor(Math.random()*20+1); const I=Math.floor(Math.random()*5+1); question=`Spenning = ${U} V, Strøm = ${I} A. Hva er effekt P?`; answer=U*I;}
+  else if(choice==='binær'){const bits=Math.floor(Math.random()*8+1); question=`Hvor mange kombinasjoner finnes med ${bits} bit?`; answer=Math.pow(2,bits);}
+  currentAnswer=answer; document.getElementById("quizQuestion").innerText=question; document.getElementById("quizResult").innerText="";
+}
+function checkQuiz(){
+  const answer=parseFloat(document.getElementById("quizAnswer").value);
+  const resultEl=document.getElementById("quizResult");
+  let scores=JSON.parse(localStorage.getItem("scores"))||{};
+  if(answer===currentAnswer){resultEl.innerText="✅ Riktig!"; scores[currentUser]+=1; localStorage.setItem("scores",JSON.stringify(scores));}
+  else{resultEl.innerText="⛔ Feil, prøv igjen";}
+  updateLeaderboard();
+}
+function updateLeaderboard(){
+  let scores=JSON.parse(localStorage.getItem("scores"))||{};
+  let leaderboard="🏆 Leaderboard:\n";
+  Object.entries(scores).sort((a,b)=>b[1]-a[1]).forEach(([user,score])=>{leaderboard+=`${user}: ${score} poeng\n`;});
+  document.getElementById("quizLeaderboard").innerText=leaderboard;
+}
+
+// Notatblokk
+function saveNotes(){const notes=document.getElementById("notesArea").value; localStorage.setItem("myNotes",notes); document.getElementById("notesStatus").innerText="✅ Notater lagret";}
+window.onload=function(){const saved=localStorage.getItem("myNotes"); if(saved){document.getElementById("notesArea").value=saved;} updateLeaderboard();}
+</script>
+
+</body>
+</html>
